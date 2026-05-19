@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Turnero MVP
 
-## Getting Started
+Plantilla vendible para negocios que necesitan una web propia con reserva online y panel administrativo.
 
-First, run the development server:
+## Estado
+
+El proyecto ya esta publicado en Vercel y listo para probar un primer cliente real.
+
+URL actual de prueba:
+
+- https://turnero-mvp.vercel.app
+- https://turnero-mvp.vercel.app/reservar
+- https://turnero-mvp.vercel.app/login
+
+## Stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Firebase Auth
+- Firestore
+- Firebase Admin SDK
+- Vercel
+
+## Rutas
+
+Publicas:
+
+- `/`
+- `/reservar`
+
+Admin:
+
+- `/login`
+- `/admin`
+- `/admin/turnos`
+- `/admin/clientes`
+- `/admin/personal`
+- `/admin/servicios`
+- `/admin/gastos`
+- `/admin/configuracion`
+
+## Verificacion
+
+Antes de publicar o entregar:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run predeploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ese comando valida entorno, QA estatico, auditoria basica, lint y build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables necesarias
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copiar `.env.example` a `.env.local` y completar:
 
-## Learn More
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `NEXT_PUBLIC_DEFAULT_BUSINESS_ID`
+- `FIREBASE_ADMIN_PROJECT_ID`
+- `FIREBASE_ADMIN_CLIENT_EMAIL`
+- `FIREBASE_ADMIN_PRIVATE_KEY`
 
-To learn more about Next.js, take a look at the following resources:
+Opcional para crear o vincular usuario inicial:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `ADMIN_SEED_EMAIL`
+- `ADMIN_SEED_PASSWORD`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentos utiles
 
-## Deploy on Vercel
+Solo se mantienen dos guias principales:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [docs/01-guia-comercial.md](docs/01-guia-comercial.md)
+- [docs/02-guia-adaptacion-cliente.md](docs/02-guia-adaptacion-cliente.md)
+- [docs/03-cliente-qrtech.md](docs/03-cliente-qrtech.md)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Datos que necesito para armar el primer cliente real
+
+- Dominio exacto.
+- Nombre comercial.
+- Rubro.
+- WhatsApp visible.
+- Direccion.
+- Link de Google Maps.
+- Iframe o src de mapa embebido.
+- Instagram, Facebook, TikTok o web si aplica.
+- Logo o decision de usar iniciales.
+- Imagen principal.
+- Dos imagenes secundarias.
+- Color principal y color secundario.
+- Servicios con precio y duracion.
+- Personal/profesionales.
+- Horarios semanales.
+- Dias no laborables conocidos.
+- Email del dueno para login.

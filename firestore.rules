@@ -1,0 +1,104 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function currentBusinessUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/businessUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/businessUsers/$(request.auth.uid)).data.isActive == true;
+    }
+
+    function canManageBusiness(negocioId) {
+      return currentBusinessUser()
+        && get(/databases/$(database)/documents/businessUsers/$(request.auth.uid)).data.negocioId == negocioId;
+    }
+
+    function businessIsActive(negocioId) {
+      return exists(/databases/$(database)/documents/negocios/$(negocioId))
+        && get(/databases/$(database)/documents/negocios/$(negocioId)).data.activo == true
+        && get(/databases/$(database)/documents/negocios/$(negocioId)).data.estado == "activo";
+    }
+
+    function isNonEmptyString(value) {
+      return value is string && value.size() > 0;
+    }
+
+    function isDateKey(value) {
+      return value is string && value.matches("^\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    function isHourKey(value) {
+      return value is string && value.matches("^\\d{2}:\\d{2}$");
+    }
+
+    function validPublicReservation(negocioId) {
+      return signedIn()
+        && businessIsActive(negocioId)
+        && isNonEmptyString(request.resource.data.servicioId)
+        && isNonEmptyString(request.resource.data.servicioNombre)
+        && isDateKey(request.resource.data.fecha)
+        && isHourKey(request.resource.data.horario)
+        && isNonEmptyString(request.resource.data.nombre)
+        && isNonEmptyString(request.resource.data.telefono)
+        && isNonEmptyString(request.resource.data.telefonoNormalizado)
+        && request.resource.data.estado == "confirmado";
+    }
+
+    function validOccupiedSlot(negocioId) {
+      return signedIn()
+        && businessIsActive(negocioId)
+        && isDateKey(request.resource.data.fecha)
+        && isHourKey(request.resource.data.horario)
+        && isNonEmptyString(request.resource.data.reservaId);
+    }
+
+    match /businessUsers/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    match /negocios/{negocioId} {
+      allow read: if true;
+      allow write: if canManageBusiness(negocioId);
+
+      match /servicios/{serviceId} {
+        allow read: if true;
+        allow write: if canManageBusiness(negocioId);
+      }
+
+      match /configuracion/{configId} {
+        allow read: if true;
+        allow write: if canManageBusiness(negocioId);
+      }
+
+      match /personal/{staffId} {
+        allow read: if true;
+        allow write: if canManageBusiness(negocioId);
+      }
+
+      match /sucursales/{branchId} {
+        allow read: if true;
+        allow write: if canManageBusiness(negocioId);
+      }
+
+      match /gastos/{expenseId} {
+        allow read, write: if canManageBusiness(negocioId);
+      }
+
+      match /horariosOcupados/{slotId} {
+        allow read: if true;
+        allow create: if validOccupiedSlot(negocioId);
+        allow update, delete: if canManageBusiness(negocioId);
+      }
+
+      match /reservas/{reservationId} {
+        allow create: if validPublicReservation(negocioId);
+        allow read, update, delete: if canManageBusiness(negocioId);
+      }
+    }
+  }
+}

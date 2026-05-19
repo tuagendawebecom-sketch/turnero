@@ -1,26 +1,38 @@
 {
-  "name": "turnero-mvp",
+  "name": "tuagendaweb",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "npm run lint && npm run build",
+    "validate:env": "node scripts/validate-env.mjs",
+    "qa:static": "node scripts/qa-static.mjs",
+    "check:localhost": "node scripts/check-localhost.mjs",
+    "predeploy": "npm run validate:env && npm run qa:static && node scripts/predeploy-audit.mjs && npm run check",
+    "seed:business": "node scripts/seed-business.mjs",
+    "seed:client": "node scripts/create-client-business.mjs",
+    "prepare:client-copy": "node scripts/prepare-client-copy.mjs",
+    "reset:operational": "node scripts/reset-operational-data.mjs"
   },
   "dependencies": {
+    "firebase": "^12.10.0",
+    "firebase-admin": "^13.7.0",
     "next": "16.1.6",
+    "postcss": "^8.5.8",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
-    "tailwindcss": "^4",
+    "tailwindcss": "^4.2.1",
     "typescript": "^5"
   }
 }
